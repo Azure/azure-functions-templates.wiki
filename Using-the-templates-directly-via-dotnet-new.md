@@ -1,4 +1,4 @@
-You can create Azure Functions projects and execute individual templates from the command line using `dotnet new`.
+You can create Azure Functions projects and execute individual templates from the command line using `dotnet new`. Please note that this experience has not received much in the way of polish yet. These templates could use some cleanup from a metadata perspective (make sure they use the right name, tag, etc).
 
 1. Use the metadata feed to discover and download the appropriate packages. Grab the latest copy of the feed from:
 https://functionscdn.azureedge.net/public/cli-feed-v3.json
