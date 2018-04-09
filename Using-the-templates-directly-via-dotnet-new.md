@@ -29,11 +29,26 @@ EventGridTrigger                                  EventGrid                     
 Azure Functions                                   azureFunctionsProjectTemplates      [C#]              AzureFunctions/ClassLib
 ```
 
-6. Create a new functions project with `dotnet new "Azure Functions"`
-7. Add a function - lets use the HTTP trigger template `dotnet new HttpTrigger -n Function1`
-8. Compile with `dotnet build`. After package restore and build, the `bin\Debug\netstandard2.0` directory will contain your compiled function app.
-9. You can run the output via the commandline if you've installed the `azure-functions-core-tools`. Today you can do this using npm: `npm install azure-functions-core-tools@core -g`
-10. Start the functions host using the output from the build process: `func start --script-root bin\Debug\netstandard2.0`
+6. Create a new functions project:
+```
+dotnet new "Azure Functions"
+```
+7. Add a function - lets use the HTTP trigger template: 
+```
+dotnet new HttpTrigger -n Function1
+```
+8. Compile - after package restore and build, the `bin\Debug\netstandard2.0` directory will contain your compiled function app:
+```
+dotnet build
+```
+9. You can run the output via the commandline if you've installed the azure-functions-core-tools. Today you can do this using npm: 
+```
+npm install azure-functions-core-tools@core -g
+```
+10. Start the functions host using the output from the build process: 
+```
+func start --script-root bin\Debug\netstandard2.0
+```
 11. If done correctly, you should see at the bottom of the output:
 ```
 [4/9/2018 4:37:27 PM] Job host started
