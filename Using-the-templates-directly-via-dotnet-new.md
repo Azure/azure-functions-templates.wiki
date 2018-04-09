@@ -37,19 +37,35 @@ dotnet new "Azure Functions"
 ```
 dotnet new HttpTrigger -n Function1
 ```
-8. Compile - after package restore and build, the `bin\Debug\netstandard2.0` directory will contain your compiled function app:
+8. Compile: 
 ```
 dotnet build
 ```
-9. You can run the output via the commandline if you've installed the azure-functions-core-tools. Today you can do this using npm: 
+9. After package restore and build, the `bin\Debug\netstandard2.0` directory will contain your compiled function app:
+```
+λ ls bin\Debug\netstandard2.0
+
+
+    Directory: D:\code\temp\dotnetnew\FunctionsCmdLineTest\bin\Debug\netstandard2.0
+
+
+Mode                LastWriteTime         Length Name
+----                -------------         ------ ----
+d-----         4/9/2018   9:29 AM                bin
+d-----         4/9/2018   9:27 AM                Function1
+-a----         4/9/2018   9:27 AM          77422 FunctionsCmdLineTest.deps.json
+-a----         4/9/2018   9:25 AM              4 host.json
+-a----         4/9/2018   9:25 AM            128 local.settings.json
+```
+10. You can run the output via the commandline if you've installed the azure-functions-core-tools. Today you can do this using npm: 
 ```
 npm install azure-functions-core-tools@core -g
 ```
-10. Start the functions host using the output from the build process: 
+11. Start the functions host using the output from the build process: 
 ```
 func start --script-root bin\Debug\netstandard2.0
 ```
-11. If done correctly, you should see at the bottom of the output:
+12. If done correctly, you should see at the bottom of the output:
 ```
 [4/9/2018 4:37:27 PM] Job host started
 Listening on http://localhost:7071/
@@ -59,7 +75,7 @@ Http Functions:
 
         Function1: http://localhost:7071/api/Function1
 ```
-12. Invoke the function:
+13. Invoke the function:
 ```
 λ curl http://localhost:7071/api/Function1?name=paul
 
