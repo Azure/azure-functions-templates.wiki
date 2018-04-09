@@ -67,11 +67,4 @@ Http Functions:
 StatusCode        : 200
 StatusDescription : OK
 Content           : Hello, paul
-RawContent        : HTTP/1.1 200 OK
-                    Transfer-Encoding: chunked
-                    Content-Type: text/plain; charset=utf-8
-                    Date: Mon, 09 Apr 2018 16:39:57 GMT
-                    Server: Kestrel
-
-                    Hello, paul
 ```
