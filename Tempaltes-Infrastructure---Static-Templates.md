@@ -1,6 +1,4 @@
-These templates are directly consumed by the development tools outside of the context of bundles. They are either fetched directly from the tooling feed or are pre-packaged with the tools themselves. They also required manual extension installation.
-
-The flow chart shows how the template artifacts flow through the build and deployment infrastructure designed for templates. It is explained further in detail below:
+These templates are directly consumed by the development tools outside of the context of bundles. They are either fetched directly from the tooling feed or are pre-packaged with the tools themselves. They also required manual extension installation. The flow chart shows how the template artifacts flow through the build and deployment infrastructure designed for templates. It is explained further in detail below:
 
  ![non-bundle](https://user-images.githubusercontent.com/8119379/77203581-fd503500-6aad-11ea-9aaa-82ce92a643df.png)
 
@@ -14,7 +12,7 @@ Core tools ships with a copy of templates that work with that version of core to
 3. The zip file version and the NuGet package version are hardcoded in the core tools build project. The core tools build downloads the templates.json and NuGet packages from their respective locations and includes them in the deployment packages.
  
 ## VS Code:
- 
+
 Like Core tools, VS Code supports both dotnet (pre-compiled) and non-dotnet templates. The steps below explain how the templates are used by VS Code.
 1. Template devOps pipeline generates 2.x.x.zip file and dotnet (pre-compiled) templates (itemTemplate.nupkg and projectTemplate.nupkg).
 2. Template release pipeline is used to deploy the 2.x.x.zip to the azure functions cdn. It also deploys the itemTemplate.nupkg and projectTemplate.nupkg to nuget.org
@@ -39,7 +37,7 @@ Visual studio only uses the dotnet (pre-compiled) templates.
 7. Once it identifies a new release on the tooling feed, it automatically downloads and uses that for the function projects.
  
 ## Portal:
- 
+
 Portal only support non-precompiled and C# script templates. It gets all of the required template through ARM APIs. It does not support extension installation anymore. For v2/v3 portal only supports template via extension bundles as supporting templates outside of extension bundles would require extension installation.
 
 1. A set of default templates for v1, v2 and v3 are generated via template devOps build
