@@ -25,7 +25,7 @@ Like Core tools, VS Code supports both dotnet (pre-compiled) and non-dotnet temp
 8. Once it identifies a new release on the tooling feed, it automatically downloads and uses that for the function projects.
 	 
 ## Visual Studio:
- 
+
 Visual studio only uses the dotnet (pre-compiled) templates.
 1. Template devOps pipeline generates dotnet (pre-compiled) templates (itemTemplate.nupkg and projectTemplate.nupkg).
 2. Template release pipeline is used to deploy the itemTemplate.nupkg and projectTemplate.nupkg to nuget.org
